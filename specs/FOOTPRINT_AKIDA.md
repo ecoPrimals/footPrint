@@ -39,11 +39,16 @@ History: `/tmp/akida-play/history/membrane-scores.jsonl` + `akida-membrane-ema.j
 
 Live proof: RTTs ~0.4–3 ms → **hyper-local** · HW **~8 kHz** · p50 **~122 µs**.
 
+## Medulla
+
+Akida is the **medulla** under cortex — see `MEDULLA_AKIDA.md`. Membrane scores feed the watch vector; route bias lands in `data/fleet/akida-medulla.json` for the local AI team proxy. Capabilities stay OPEN.
+
 ## Next hooks
 
 1. toadStool JSON-RPC `npu.score` for nestGate peel
 2. Train ESN readout on membrane-scores.jsonl (on-chip mutate)
 3. paint-glass ZK anchors tint from dominant EMA class
+4. Medulla ↔ live chat ingress features (prompt_len / heavy / stream) from fleet proxy
 
 ## Plates
 
