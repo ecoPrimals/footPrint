@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-08T15:13:07Z",
-  "samples": 1,
+  "updated": "2026-12-08T15:15:05Z",
+  "samples": 2,
   "last64": {
-    "hyper-local": 1
+    "hyper-local": 2
   },
   "last": "hyper-local",
   "dominant": "hyper-local"

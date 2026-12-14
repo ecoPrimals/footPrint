@@ -24,9 +24,14 @@ mkdir -p "$DOC/footprint/data/reality"
 cp -a "$ROOT/public/data/reality/." "$DOC/footprint/data/reality/" 2>/dev/null || true
 printf '%s\n' '<!DOCTYPE html><meta http-equiv="refresh" content="0;url=/footprint/"><a href="/footprint/">FootPrint</a>' >"$DOC/index.html"
 
-# Direct petal drink (:8096) talks to Express API peel on :3002
-API_ORIGIN="${FOOTPRINT_API_ORIGIN:-http://127.0.0.1:3002}"
-if [[ -f "$DOC/footprint/index.html" ]] && ! grep -q 'name="footprint-api"' "$DOC/footprint/index.html"; then
+# API peel: empty = same-origin /api/* (dromedary footprint.primals.eco → :3002).
+# Only set FOOTPRINT_API_ORIGIN for direct :8096 dogfood without a reverse proxy.
+API_ORIGIN="${FOOTPRINT_API_ORIGIN:-}"
+# strip any stale absolute meta so WAN browsers never hit 127.0.0.1
+if [[ -f "$DOC/footprint/index.html" ]]; then
+  sed -i '/<meta name="footprint-api"/d' "$DOC/footprint/index.html"
+fi
+if [[ -n "$API_ORIGIN" && -f "$DOC/footprint/index.html" ]]; then
   sed -i "s|<head>|<head>\n  <meta name=\"footprint-api\" content=\"${API_ORIGIN}\" />|" "$DOC/footprint/index.html"
 fi
 
